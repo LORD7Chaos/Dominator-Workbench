@@ -57,6 +57,7 @@ public class DominatorWorkbenchPluginUniverse implements IModPlugin {
         ItemStack catalyst = new ItemStack(DominatorWorkbenchMod.unifiedWorkbench, 1, 6);
         if (!catalyst.isEmpty()) {
             registry.addRecipeCatalyst(catalyst, DOMINATOR_WORKBENCH_UNIVERSE_UID);
+            registry.addRecipeCatalyst(new ItemStack(DominatorWorkbenchMod.portableWorkbench, 1, 6), DOMINATOR_WORKBENCH_UNIVERSE_UID);
         }
 
         registry.addRecipeClickArea(GuiDominatorWorkbenchUniverse.class,

@@ -107,3 +107,7 @@ dependencies {
     runtimeOnly 'mezz.jei:jei_1.12.2:4.15.0.268'
     implementation 'CraftTweaker2:CraftTweaker2-MC1120-Main:1.12-4.1.15.529'
 }
+
+dependencies {
+    implementation rfg.deobf('curse.maven:ae2-extended-life-570458:5411078')
+}

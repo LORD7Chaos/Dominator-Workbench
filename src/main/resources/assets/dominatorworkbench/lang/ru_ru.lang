@@ -46,3 +46,11 @@ tile.auto_workbench.dominator.name=Доминатор Автоматически
 tile.auto_workbench.omega.name=Омега Автоматический верстак
 tile.auto_workbench.universe.name=Вселенский Автоматический верстак
 container.dominatorworkbench.auto=Автоматический верстак
+
+item.portable_workbench.basic.name=Базовый верстак на палочке
+item.portable_workbench.enhanced.name=Усиленный верстак на палочке
+item.portable_workbench.master.name=Мастерский верстак на палочке
+item.portable_workbench.titan.name=Титановый верстак на палочке
+item.portable_workbench.dominator.name=Верстак Доминатора на палочке
+item.portable_workbench.omega.name=Верстак Омеги на палочке
+item.portable_workbench.universe.name=Верстак Мироздания на палочке

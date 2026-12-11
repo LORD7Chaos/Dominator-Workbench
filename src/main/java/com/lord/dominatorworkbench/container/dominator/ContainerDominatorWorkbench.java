@@ -6,13 +6,15 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.inventory.*;
 import net.minecraft.item.ItemStack;
+import com.lord.dominatorworkbench.portable.WorkbenchContainerBase;
 
-public class ContainerDominatorWorkbench extends Container {
+public class ContainerDominatorWorkbench extends WorkbenchContainerBase {
 
     private final TileEntityDominatorWorkbench tile;
     private final EntityPlayer player;
 
     public ContainerDominatorWorkbench(InventoryPlayer playerInventory, TileEntityDominatorWorkbench tile) {
+        super(tile);
         this.tile = tile;
         this.player = playerInventory.player;
 
@@ -29,6 +31,11 @@ public class ContainerDominatorWorkbench extends Container {
             for (int x = 0; x < 11; x++) {
                 this.addSlotToContainer(new Slot(tile, x + y * 11, 12 + x * 18, 8 + y * 18) {
                     @Override
+                    public boolean isItemValid(ItemStack stack) {
+                        return allowIngredient(stack) && super.isItemValid(stack);
+                    }
+
+                    @Override
                     public void onSlotChanged() {
                         super.onSlotChanged();
                         updateCraftingResult();
@@ -39,12 +46,12 @@ public class ContainerDominatorWorkbench extends Container {
 
         for (int y = 0; y < 3; y++) {
             for (int x = 0; x < 9; x++) {
-                this.addSlotToContainer(new Slot(playerInventory, x + y * 9 + 9, 56 + x * 18, 210 + y * 18));
+                this.addSlotToContainer(playerSlot(playerInventory, x + y * 9 + 9, 56 + x * 18, 210 + y * 18));
             }
         }
 
         for (int x = 0; x < 9; x++) {
-            this.addSlotToContainer(new Slot(playerInventory, x, 56 + x * 18, 268));
+            this.addSlotToContainer(playerSlot(playerInventory, x, 56 + x * 18, 268));
         }
 
         updateCraftingResult();
@@ -82,53 +89,28 @@ public class ContainerDominatorWorkbench extends Container {
 
     @Override
     public ItemStack transferStackInSlot(EntityPlayer playerIn, int index) {
-        ItemStack itemstack = ItemStack.EMPTY;
-        Slot slot = this.inventorySlots.get(index);
-
-        if (slot != null && slot.getHasStack()) {
-            ItemStack itemstack1 = slot.getStack();
-            itemstack = itemstack1.copy();
-
-            if (index == 0) {
-                if (!this.mergeItemStack(itemstack1, 122, 158, true)) {
-                    return ItemStack.EMPTY;
-                }
-                slot.onSlotChange(itemstack1, itemstack);
-                updateCraftingResult(); 
-            }
-            else if (index >= 122 && index < 149) {
-                if (!this.mergeItemStack(itemstack1, 1, 122, false)) {
-                    return ItemStack.EMPTY;
-                }
-            }
-            else if (index >= 149 && index < 158) {
-                if (!this.mergeItemStack(itemstack1, 1, 122, false)) {
-                    return ItemStack.EMPTY;
-                }
-            }
-            else if (index >= 1 && index < 122) {
-                if (!this.mergeItemStack(itemstack1, 122, 158, false)) {
-                    return ItemStack.EMPTY;
-                }
-            }
-            else if (!this.mergeItemStack(itemstack1, 122, 158, false)) {
-                return ItemStack.EMPTY;
-            }
-
-            if (itemstack1.isEmpty()) {
-                slot.putStack(ItemStack.EMPTY);
-            } else {
-                slot.onSlotChanged();
-            }
-
-            if (itemstack1.getCount() == itemstack.getCount()) {
-                return ItemStack.EMPTY;
-            }
-
-            slot.onTake(playerIn, itemstack1);
+        if (!allowTransfer(playerIn, index)) return ItemStack.EMPTY;
+        Slot slot = inventorySlots.get(index);
+        if (!slot.getHasStack()) return ItemStack.EMPTY;
+        ItemStack existing = slot.getStack();
+        ItemStack original = existing.copy();
+        if (index == 0) {
+            if (!canFitResult(existing, 122, 158) || !mergeItemStack(existing, 122, 158, true)) return ItemStack.EMPTY;
+            slot.onSlotChange(existing, original);
+            slot.putStack(ItemStack.EMPTY);
+            slot.onTake(playerIn, original);
+            return original;
         }
-
-        return itemstack;
+        if (index < 122) {
+            if (!mergeItemStack(existing, 122, 158, false)) return ItemStack.EMPTY;
+        } else {
+            if (!allowIngredient(existing) || !mergeItemStack(existing, 1, 122, false)) return ItemStack.EMPTY;
+        }
+        if (existing.getCount() == original.getCount()) return ItemStack.EMPTY;
+        if (existing.isEmpty()) slot.putStack(ItemStack.EMPTY);
+        else slot.onSlotChanged();
+        slot.onTake(playerIn, existing);
+        return original;
     }
 
     @Override

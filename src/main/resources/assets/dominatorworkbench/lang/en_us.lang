@@ -49,3 +49,11 @@ tile.auto_workbench.dominator.name=Dominator Automatic Workbench
 tile.auto_workbench.omega.name=Omega Automatic Workbench
 tile.auto_workbench.universe.name=Universe Automatic Workbench
 container.dominatorworkbench.auto=Automatic Workbench
+
+item.portable_workbench.basic.name=Basic Workbench on a Stick
+item.portable_workbench.enhanced.name=Enhanced Workbench on a Stick
+item.portable_workbench.master.name=Master Workbench on a Stick
+item.portable_workbench.titan.name=Titan Workbench on a Stick
+item.portable_workbench.dominator.name=Dominator Workbench on a Stick
+item.portable_workbench.omega.name=Omega Workbench on a Stick
+item.portable_workbench.universe.name=Universe Workbench on a Stick

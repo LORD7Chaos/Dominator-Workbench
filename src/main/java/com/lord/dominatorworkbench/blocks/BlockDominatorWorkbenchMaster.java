@@ -9,6 +9,7 @@ import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.BlockRenderLayer;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumHand;
 import net.minecraft.util.math.BlockPos;
@@ -20,6 +21,10 @@ import com.lord.dominatorworkbench.DominatorWorkbenchMod;
 import com.lord.dominatorworkbench.gui.GuiHandler;
 
 public class BlockDominatorWorkbenchMaster extends Block {
+
+    @Override public boolean isOpaqueCube(IBlockState state) { return false; }
+    @Override public boolean isFullCube(IBlockState state) { return false; }
+    @Override public BlockRenderLayer getRenderLayer() { return BlockRenderLayer.CUTOUT; }
 
     public BlockDominatorWorkbenchMaster() {
         super(Material.WOOD);

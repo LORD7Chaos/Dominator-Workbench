@@ -22,6 +22,10 @@ import net.minecraft.util.BlockRenderLayer;
 
 public class BlockDominatorWorkbench extends Block {
 
+    @Override public boolean isOpaqueCube(IBlockState state) { return false; }
+    @Override public boolean isFullCube(IBlockState state) { return false; }
+    @Override public BlockRenderLayer getRenderLayer() { return BlockRenderLayer.CUTOUT; }
+
     public BlockDominatorWorkbench() {
         super(Material.WOOD);
         this.setRegistryName("dominator_workbench");

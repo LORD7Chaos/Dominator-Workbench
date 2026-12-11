@@ -55,6 +55,7 @@ public class DominatorWorkbenchPluginBasic implements IModPlugin {
         ItemStack catalyst = new ItemStack(DominatorWorkbenchMod.unifiedWorkbench, 1, 0);
         if (!catalyst.isEmpty()) {
             registry.addRecipeCatalyst(catalyst, DOMINATOR_WORKBENCH_BASIC_UID);
+            registry.addRecipeCatalyst(new ItemStack(DominatorWorkbenchMod.portableWorkbench, 1, 0), DOMINATOR_WORKBENCH_BASIC_UID);
         }
 
         registry.addRecipeClickArea(GuiDominatorWorkbenchBasic.class, 89, 35, 28, 18, DOMINATOR_WORKBENCH_BASIC_UID);
@@ -63,7 +64,7 @@ public class DominatorWorkbenchPluginBasic implements IModPlugin {
         recipeTransferRegistry.addRecipeTransferHandler(
                 ContainerDominatorWorkbenchBasic.class,
                 DOMINATOR_WORKBENCH_BASIC_UID,
-                0, 9,
+                1, 9,
                 10, 36
         );
     }

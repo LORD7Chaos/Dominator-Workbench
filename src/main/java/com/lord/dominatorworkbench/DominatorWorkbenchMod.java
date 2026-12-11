@@ -5,6 +5,7 @@ import com.lord.dominatorworkbench.automation.*;
 import com.lord.dominatorworkbench.config.ConfigHandler;
 import com.lord.dominatorworkbench.gui.GuiHandler;
 import com.lord.dominatorworkbench.items.ItemCraftCreator;
+import com.lord.dominatorworkbench.items.ItemPortableWorkbench;
 import com.lord.dominatorworkbench.recipes.basic.DominatorRecipesBasic;
 import com.lord.dominatorworkbench.recipes.dominator.DominatorRecipes;
 import com.lord.dominatorworkbench.recipes.enhanced.DominatorRecipesEnhanced;
@@ -39,7 +40,7 @@ import org.apache.logging.log4j.Logger;
 public class DominatorWorkbenchMod {
     public static final String MODID = "dominatorworkbench";
     public static final String NAME = "Dominator Workbench";
-    public static final String VERSION = "4.0.0";
+    public static final String VERSION = "4.6.0";
 
     @Mod.Instance(MODID)
     public static DominatorWorkbenchMod instance;
@@ -52,6 +53,7 @@ public class DominatorWorkbenchMod {
     
 
     public static Item craftCreator;
+    public static Item portableWorkbench;
     public static Block unifiedWorkbench;
     public static BlockAutoWorkbench autoWorkbench;
     public static net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper autoNetwork;
@@ -137,8 +139,10 @@ public class DominatorWorkbenchMod {
         craftCreator.setCreativeTab(dominatorWorkbenchTab);
         event.getRegistry().register(craftCreator);
 
-    }
+        portableWorkbench = new ItemPortableWorkbench();
+        event.getRegistry().register(portableWorkbench);
 
+    }
 
     @SubscribeEvent
     @SideOnly(Side.CLIENT)
@@ -157,6 +161,15 @@ public class DominatorWorkbenchMod {
                 new net.minecraft.client.renderer.block.model.ModelResourceLocation(
                     MODID + ":auto_workbench_" + tier, "inventory"));
         }
+        if (portableWorkbench != null) {
+            for (int tier = 0; tier < 7; tier++) {
+                net.minecraftforge.client.model.ModelLoader.setCustomModelResourceLocation(
+                        portableWorkbench, tier,
+                        new net.minecraft.client.renderer.block.model.ModelResourceLocation(
+                                MODID + ":portable_workbench_" + tier, "inventory"));
+            }
+        }
+
         if (craftCreator != null) {
             net.minecraftforge.client.model.ModelLoader.setCustomModelResourceLocation(
                     craftCreator, 0,

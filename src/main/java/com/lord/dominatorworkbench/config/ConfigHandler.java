@@ -27,7 +27,6 @@ public class ConfigHandler {
         public int capacityMultiplier = 100;
     }
 
-
     public static class Workbenches {
 
         @Config.LangKey("config.dominatorworkbench.workbenches.basic")

@@ -57,6 +57,7 @@ public class DominatorWorkbenchPluginOmega implements IModPlugin {
         ItemStack catalyst = new ItemStack(DominatorWorkbenchMod.unifiedWorkbench, 1, 5);
         if (!catalyst.isEmpty()) {
             registry.addRecipeCatalyst(catalyst, DOMINATOR_WORKBENCH_OMEGA_UID);
+            registry.addRecipeCatalyst(new ItemStack(DominatorWorkbenchMod.portableWorkbench, 1, 5), DOMINATOR_WORKBENCH_OMEGA_UID);
         }
 
         registry.addRecipeClickArea(GuiDominatorWorkbenchOmega.class,

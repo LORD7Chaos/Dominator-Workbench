@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " W",
+    "S "
+  ],
+  "key": {
+    "W": {
+      "item": "dominatorworkbench:workbench",
+      "data": 5
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "dominatorworkbench:portable_workbench",
+    "data": 5,
+    "count": 1
+  }
+}
